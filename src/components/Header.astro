@@ -35,17 +35,9 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
   </div>
 </header>
 
-<script>
-  const btn = document.querySelector('.theme-toggle');
-  btn?.addEventListener('click', () => {
-    const cur = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-    const next = cur === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem('theme', next);
-    } catch (e) {}
-  });
-</script>
+<!-- Served as a static file (script-src 'self'), not an inline/bundled script, so no
+     CSP hash is needed and the toggle can't be broken by build-time minifier drift. -->
+<script src="/theme-toggle.js" defer></script>
 
 <style>
   .site-header {
