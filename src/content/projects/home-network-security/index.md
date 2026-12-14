@@ -30,7 +30,7 @@ Two open-source systems keep it. [Wazuh](https://wazuh.com) collects logs and se
 
 On top of the stock rules there are 374 detections of my own: 218 for activity on the hosts, mapped to MITRE ATT&CK techniques, and 156 for network indicators. A further set reads the firewall logs for things like port scans and sweeps across many hosts. The rules shipped with 888 test cases, all passing.
 
-Threat-intelligence lists refresh daily. Detections are triaged automatically. Only a real incident sends me mail, and the rest go into a report twice a day. Raw logs are kept for a year.
+Threat-intelligence lists refresh daily. Detections and health problems are triaged automatically: each one is investigated and closed with the reasons written down. Only a real incident, or a serious problem that needs my hands, sends me mail, and the rest go into a report twice a day. The firewall can block a hostile outside address for a day; for now that step waits for my approval. Raw logs are kept for a year.
 
 ## The firewall model
 
