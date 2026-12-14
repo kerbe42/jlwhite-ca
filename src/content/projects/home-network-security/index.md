@@ -30,7 +30,7 @@ Two open-source systems keep it. [Wazuh](https://wazuh.com) collects logs and se
 
 On top of the stock rules there are 374 detections of my own: 218 for activity on the hosts, mapped to MITRE ATT&CK techniques, and 156 for network indicators. A further set reads the firewall logs for things like port scans and sweeps across many hosts. The rules shipped with 888 test cases, all passing.
 
-Threat-intelligence lists refresh daily. Only high-severity detections send me mail, and the rest go into a daily digest. Raw logs are kept for a year.
+Threat-intelligence lists refresh daily. Detections are triaged automatically. Only a real incident sends me mail, and the rest go into a report twice a day. Raw logs are kept for a year.
 
 ## The firewall model
 
@@ -54,7 +54,7 @@ New flaws get a deadline: a critical or high-severity vulnerability is to be fix
 
 The rule is the same for a server, a desktop or a laptop: a hardening script, automatic operating-system updates, and automatic updates for installed applications, on each device that can support them. On the Windows PCs, hardening turns off legacy name resolution, requires signing for file sharing and switches on detailed process logging, which feeds the detections above. My Linux laptop got the equivalent: automatic security updates, a host firewall and audit rules, and it reports to the same monitoring. The baseline doesn't restart a PC by itself. That stays a person's decision.
 
-A baseline that's applied once goes stale, so it's checked. A job tests the devices every three hours, and the daily digest reports the result. As I write this, 25 devices pass.
+A baseline that's applied once goes stale, so it's checked. A job tests the devices every three hours, and the twice-daily report shows the result. As I write this, 25 devices pass.
 
 ## Certificates
 
@@ -78,4 +78,4 @@ A few habits ran through all of it. I collected evidence read-only before changi
 
 ## What it changed
 
-Day to day, patches go on without me, and a new critical flaw has a four-hour clock on it. A daily digest covers the routine, and mail is kept for things that need a person. Each week a backup has to prove it restores. The baseline check runs every three hours, so a device that slips shows up the same day.
+Day to day, patches go on without me, and a new critical flaw has a four-hour clock on it. A report twice a day covers the routine, and mail is kept for things that need a person. Each week a backup has to prove it restores. The baseline check runs every three hours, so a device that slips shows up the same day.
