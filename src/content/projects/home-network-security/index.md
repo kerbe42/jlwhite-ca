@@ -18,7 +18,7 @@ This page is the overview of what changed and how. It leaves out addresses, name
 
 The first step was read-only. On December 1 I ran a sweep for indicators of compromise across 15 servers, cluster nodes and storage boxes, plus the firewall and my main PC. The collection scripts only read, and the sweep found no indicators. A week later I did a full audit and compromise hunt across the lab. It found no sign of compromise either.
 
-The audit also produced a list of things to tighten, and the fixes for the Linux hosts went in that night, on 20 machines. They now use key-based SSH logins and tighter kernel settings. Audit rules watch the files an intruder would want to change, such as SSH keys, sudo rules and the password database, and a write to any of them raises an alert. I removed 12 stale login keys from the cluster, turned off file-transfer and discovery services on the network storage, and limited the management interfaces of the cluster nodes and the firewall to a short list of machines.
+The audit also produced a list of things to tighten, and the fixes for the Linux hosts went in that night, on 20 machines. SSH logins on them were tightened, and so were the kernel settings. Audit rules watch the files an intruder would want to change, such as SSH keys, sudo rules and the password database, and a write to any of them raises an alert. I removed 12 stale login keys from the cluster, turned off file-transfer and discovery services on the network storage, and limited the management interfaces of the cluster nodes and the firewall to a short list of machines.
 
 Every edited file was backed up first, and the fixes were verified from another machine afterwards.
 
