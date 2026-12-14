@@ -25,7 +25,7 @@ The edge used to be virtual: an active/passive pfSense pair running as VMs on tw
 ## What runs on it
 
 - **Media and self-hosting**: Plex, Audiobookshelf, and Transmission, in VMs and Docker, with the bulk media on a NAS.
-- **Monitoring and detection**: Wazuh, Zabbix, and Graylog give the lab its own telemetry and somewhere to practise home-scale detection engineering, the defensive mirror of the [writeups](/writeups). (Wazuh has its own [war story](/writeups/wazuh-home-soc-dashboard-and-agent-flood).)
+- **Monitoring and detection**: Wazuh, Zabbix, and Graylog give the lab its own telemetry and somewhere to practise home-scale detection engineering, the defensive mirror of the [writeups](/writeups). (Wazuh has its own [war story](/writeups/wazuh-home-soc-dashboard-and-agent-flood).) How the network and the machines on it are secured has [its own page](/lab/home-network-security).
 - **Automation**: an Ansible host for configuration, and an [n8n](https://n8n.io) workflow that hands each node to an [LLM "ops agent"](/writeups/proxmox-llm-ops-agent). Four SSH-backed tools, one per host, gated so it can look freely but has to ask before it touches anything. Asking a language model *"is the cluster healthy?"* and having it actually go and look is a good way to learn where automation helps and where it bites.
 
 ## Old lab, new lab
