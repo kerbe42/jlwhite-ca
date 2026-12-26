@@ -148,6 +148,12 @@ Spend 30 minutes on a spare protoboard first. Practice until your joints look li
 4. Holes the run only passes over, with nothing joining there, need no solder.
 5. Beep from end to end. Then beep the run against each neighbouring run: those must stay silent.
 
+**A run between two neighbouring holes** (24 on the main board, 7 on the panel) is a bare run too, only short. Don't try to pull a blob of solder across the gap: solder draws back onto the two pads and leaves the gap open.
+
+1. Lay a scrap of resistor lead about 5 mm long flat across both pads and hold it with tweezers. If a part's own lead comes up through one of the two holes, bend that lead over onto the other pad instead.
+2. Solder one end, let it set, let go, then solder the other end. Cut off what sticks out past the pads.
+3. Beep it like any other run. It must hold when you push it sideways with the tweezers.
+
 The wire lists warn that on the main board 102 pairs of different signals run bare in neighbouring holes. Keep every joint small and look at each one with a magnifier or your phone camera. A bridge there is the most common fault in this build.
 
 **Polarity:** five kinds of part only work one way round. Check each against the drawing before you solder its second lead.
@@ -290,7 +296,7 @@ Use the 2.54 mm-lead ones where the two holes are side by side, and the 5 mm one
 | F2 | 1.6 A PTC (marked 160) | M52, K52 | either way round; don't swap it with F1 |
 | C1 | 1000 µF 16 V | + in U45, − in S45 | stripe away from U45 |
 | C2 | 1000 µF 16 V | + in J46, − in H46 | stripe away from J46 |
-| Q2 | S8050 | E X30, B X31, C X32 | flat face toward row Y, as drawn |
+| Q2 | S8050 | E X30, B X31, C X32 | flat face toward row Y, as drawn; easy to miss once the relay is in: without it K1 never closes |
 
 Both fuses stand in column 52, each just behind its own header on the right edge: F2 behind LOGIC IN, F1 behind PUMP IN and E-STOP. C2 stands above and to the left of D2, C1 to the left of D1; neither touches a diode or its leads.
 
@@ -359,7 +365,7 @@ The wire list has 45 insulated wires, W1 to W45, each with its colour and holes.
 
 1. Solder four short stranded 22 AWG leads to the relay's COM, NO and two coil pins, each with a small loop. NO is the far pin you marked in Stage 2: with the relay on its back and COM to the left it is the top-right pin, as drawn. Cut the NC pin (bottom right) off short.
 2. Glue the relay on its back inside the outline on the drawing (body over columns 34-41, rows P-U).
-3. From the solder side, solder COM into S33, NO into W42 and the two coil leads into Q33 and W33.
+3. From the solder side, solder COM into S33, NO into W42 and the two coil leads into Q33 and W33. Cover each relay leg and the bare end of its lead with heat-shrink: the NO leg carries the pump rail and sits right above the leads of R22 and R24.
 4. Run a cable tie through the free holes P33 and P42, over the relay's back, and put a dab of epoxy under it.
 
 ### 4.12 Clean and check (no power, nothing plugged in)
@@ -980,6 +986,12 @@ Notes:
 
 - **Check the level switch's colours on its label or listing first.** If yours has a fourth wire, leave it unconnected until you know what it does.
 - **Solder a 100 nF capacitor across each brushed pump's two terminals,** at the motor (dosing, refill and drain pumps). It stops the motors' noise reaching the pH probe.
+- **Siphons: a pump that is off is not a closed valve.** Water can run by itself through a stopped refill or drain pump (diaphragm or submersible), and nothing on the board can stop it: not the toggle, the E-stop or the leak sensor. It happens when the end the water leaves from is lower than the surface it comes from. So:
+    - refill: keep the fresh water's surface below the end of the refill hose, and end that hose above the highest water level in the tank, not in the water;
+    - drain: lead the drain hose up over the tank's rim and end it above the tank's highest water level, over a funnel or a pipe that carries the water down. A hose that ends in a bucket on the floor can empty the tank. If it has to end lower, leave the drain pump unplugged and set to "not installed";
+    - circulation: when that pump stops, water runs back down its hose. Drill a 2 mm hole in the hose just above the highest water level, inside the tank, if its other end can sit under water.
+
+  The four dosing pumps are peristaltic: their rollers keep the tube pinched, so they don't siphon. Check 9.2 tests all of this with water.
 - **The float switch** goes above the high level switch. Fitted as in Stage 2, it is closed with the float down and opens when the water lifts it. It sits in the line to the refill module's input, so it carries only a few milliamps, and an open float switches the refill pump off whatever the firmware does (Stage 8 check 16).
 - **The level switches:** if one read the other way round in Stage 2 (low when dry), 9.2 sets that in Manage.
 - **The ultrasonic lead:** put a paint dot on the plug at its 5V wire, to match the dot beside J9's pin 1 on the board and the dot on the ultrasonic board (Stage 2). Dot to dot at both ends, every time. Mount its probe at least 25 cm above the highest water level: it can't measure anything closer.
@@ -994,6 +1006,8 @@ Notes:
 
 For each level switch, hold water against the tank wall at its height, then take it away, and watch the screen. If a switch reads the wrong way round, flip its `alarm` setting in Manage ("open" or "closed"); no rewiring is needed. Wet the leak pads with a damp finger: `leak` latches and the relay drops. Clear it from the Alarms page.
 
+**Siphon test,** with plain water, before any nutrients: fill the fresh-water container and the tank to their highest levels. Run refill for 5 s so its hose is full, stop it, and watch the end of the hose for five minutes. Do the same with the drain and with circulation. Nothing may keep running, or drip steadily, after its pump stops. If it does, move that hose's end higher (9.1) and test again.
+
 If the ultrasonic gives no reading, check its plug on J9 against the pin 1 paint, and that the sensor is aimed at the water at least 25 cm away (it can't see anything closer). Its trigger input takes TTL levels (the maker's sheet), so the 3.3 V pulse through R36 is enough: R36 is not the cause.
 
 ### 9.3 Calibrate
@@ -1002,7 +1016,7 @@ Calibrate with the circulation pump running, as it will be in use. Rinse the pro
 
 1. **pH offset (once):** probe in the pH 7.00 buffer. Turn the pH board's offset trimmer (the one nearest the BNC socket) until the Calibration page shows about 1.67 V.
 2. **pH supply sensitivity:** still in pH 7.00, note the page's voltage and the voltage at LOGIC IN +. Swap the logic charger for another 5 V supply and read both again, then put the first charger back. More than about 10 mV of change on the page for every 100 mV of supply difference means the pH board follows its supply: write "pH calibrated on this charger" on the logic charger, keep it with this controller, and redo the pH points (step 3) whenever the logic charger is changed. On the same charger the reading holds.
-3. **pH points:** on the Calibration page, store pH 7, then pH 4, then pH 10, each once the reading has been steady for a minute.
+3. **pH points:** on the Calibration page, store pH 7, then pH 4, then pH 10, each once the reading has been steady for a minute. Write down the voltage at each. With a good probe the page moves by about 0.12 V per pH: about 0.35 V between pH 7 and pH 4, and about the same the other way to pH 10. The controller only refuses a probe that is nearly dead (under 0.025 V per pH), so judge it yourself: under 0.28 V between pH 7 and pH 4, soak the probe in the KCl storage solution for an hour and repeat; still under it, or still drifting after five minutes, buy a new probe. A pH probe lasts one to two years, on the shelf too.
 4. **EC:** TDS probe in the 1413 µS/cm standard at room temperature; store EC 1413.
 5. **Level:** with the tank empty, type `cal level empty` on the serial monitor (or **Save empty** on the dashboard's Calibrate tab); fill it to its working level, then `cal level full` (or **Save full**).
 6. **Pump flow:** for each dosing pump, run it 30 s into a measuring cup and enter the result: `cal flow ph_up 30 <ml>`.
@@ -1031,7 +1045,8 @@ Until it is drawn, run the controller on the bench.
 - [ ] Refill, drain and circulation each run from their own module; no pump is plugged into REFILL or DRAIN
 - [ ] The look-alike plugs are coloured, the CIRC plugs are one block, and J9 and the ribbon have their pin 1 dots
 - [ ] Every sensor is switched on in Manage and reads right (9.2)
-- [ ] pH, EC, level and pump flow are calibrated (9.3)
+- [ ] With every pump off, no water runs through the refill, drain or circulation hose (siphon test, 9.2)
+- [ ] pH, EC, level and pump flow are calibrated (9.3), and pH 7 to pH 4 moved the voltage by 0.28 V or more
 - [ ] Every plug is labelled, and every lead is strain-relieved at its gland
 - [ ] The controller shows on the dashboard and the app, and a setpoint changed on the panel appears there (after the server update)
 
@@ -1057,7 +1072,8 @@ Unplug both chargers before you touch a joint. Most faults in a hand-wired board
 | `switch_fault` | A and H both closed: a bridge in that toggle's group | look at its five holes |
 | The knob turns the wrong way | normal for some knobs | one setting in `board.h` |
 | pH jumps while a pump runs | expected for dosing pumps: the controller pauses pH readings then | if it jumps with circulation only, move the probe lead away from the pump leads |
-| pH stuck near 7.0 | probe unplugged or dry; an old probe | reseat the BNC; soak the probe in KCl for an hour; recalibrate |
+| pH stuck near 7.0 | probe unplugged or dry; an old probe | reseat the BNC; soak the probe in KCl for an hour; recalibrate, and check the voltage step from pH 7 to pH 4 (9.3) |
+| Water moves while every pump is off | a siphon through a stopped pump | raise the end of that hose (9.1) |
 | Leak alarm with no water | condensation or dirt between the pads | clean and dry them; raise them off the tray floor slightly |
 | `relay_open` when the relay closes | the rail reading arrives late | note it; the firmware's margin may need raising |
 

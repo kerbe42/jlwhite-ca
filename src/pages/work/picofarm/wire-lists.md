@@ -16,7 +16,7 @@ These are the two wire lists the [build instructions](/work/picofarm/build) tick
 
 ### Bare runs (solder side)
 
-Tinned solid wire laid along the holes (strip a length of the 22 AWG solid wire, or use resistor lead offcuts for short ones). Solder it at each end and at every component pin it passes. A run between two neighbouring holes is a solder bridge.
+Tinned solid wire laid along the holes (strip a length of the 22 AWG solid wire, or use resistor lead offcuts for short ones). Solder it at each end and at every component pin it passes. A run between two neighbouring holes is a 5 mm scrap of lead across both pads, not a blob of solder (build guide, Stage 3).
 
 | run | carries | holes | length |
 | --- | --- | --- | --- |
@@ -299,7 +299,7 @@ The drawing tool draws nothing unless every pin of the circuit-board netlist is 
 
 ### Bare runs (solder side)
 
-Tinned solid wire laid along the holes (strip a length of the 22 AWG solid wire, or use resistor lead offcuts for short ones). Solder it at each end and at every component pin it passes. A run between two neighbouring holes is a solder bridge.
+Tinned solid wire laid along the holes (strip a length of the 22 AWG solid wire, or use resistor lead offcuts for short ones). Solder it at each end and at every component pin it passes. A run between two neighbouring holes is a 5 mm scrap of lead across both pads, not a blob of solder (build guide, Stage 3).
 
 | run | carries | holes | length |
 | --- | --- | --- | --- |
